@@ -293,33 +293,52 @@
         finishBoot();
     });
 
+
     output.addEventListener("click", (event) => {
+
+        // Execute terminal commands
         const cmdBtn = event.target.closest("[data-cmd]");
+
         if (cmdBtn && ready) {
+            event.preventDefault();
             run(cmdBtn.dataset.cmd);
             return;
         }
 
+        // Expand/collapse normal project details
         const expand = event.target.closest("[data-expand]");
+
         if (expand) {
             const card = expand.closest(".project-card");
+
+            if (!card) return;
+
             const open = card.classList.toggle("is-open");
-            expand.textContent = open ? "collapse details" : "expand details";
+
+            expand.textContent = open
+                ? "collapse details"
+                : "expand details";
+
             expand.setAttribute("aria-expanded", String(open));
             return;
         }
 
+        // Copy text
         const copy = event.target.closest("[data-copy]");
+
         if (copy) {
-            navigator.clipboard.writeText(copy.dataset.copy).then(() => {
-                const original = copy.textContent;
-                copy.textContent = "copied";
-                setTimeout(() => {
-                    copy.textContent = original;
-                }, 1200);
-            }).catch(() => {
-                copy.textContent = "failed";
-            });
+            navigator.clipboard.writeText(copy.dataset.copy)
+                .then(() => {
+                    const original = copy.textContent;
+                    copy.textContent = "copied";
+
+                    setTimeout(() => {
+                        copy.textContent = original;
+                    }, 1200);
+                })
+                .catch(() => {
+                    copy.textContent = "failed";
+                });
         }
     });
 
