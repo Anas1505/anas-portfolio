@@ -112,7 +112,6 @@ const CommandEngine = {
         `;
     },
 
-    
     projects() {
         const cards = PORTFOLIO.projects.map((project) => {
 
@@ -124,15 +123,6 @@ const CommandEngine = {
                     → view source code
                 </a>`
                 : `<span class="muted">GitHub: not published yet</span>`;
-
-            const demo = project.liveDemo
-                ? `<a class="project-link"
-                    href="${project.liveDemo}"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    → launch live demo
-                </a>`
-                : "";
 
             return `
                 <article class="project-card reveal"
@@ -158,7 +148,6 @@ const CommandEngine = {
 
                     <div class="project-actions">
                         ${github}
-                        ${demo}
 
                         <button type="button"
                                 class="expand-btn"
