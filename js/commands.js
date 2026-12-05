@@ -112,6 +112,7 @@ const CommandEngine = {
         `;
     },
 
+
     projects() {
         const cards = PORTFOLIO.projects.map((project) => {
 
@@ -123,6 +124,19 @@ const CommandEngine = {
                     → view source code
                 </a>`
                 : `<span class="muted">GitHub: not published yet</span>`;
+
+            const actionButton = project.id === "p06"
+                ? `<button type="button"
+                        class="expand-btn"
+                        data-cmd="./simulate-flowers">
+                        ./simulate-flowers
+                </button>`
+                : `<button type="button"
+                        class="expand-btn"
+                        data-expand="${project.id}"
+                        aria-expanded="false">
+                        expand details
+                </button>`;
 
             return `
                 <article class="project-card reveal"
@@ -148,32 +162,11 @@ const CommandEngine = {
 
                     <div class="project-actions">
                         ${github}
-
-                        <button type="button"
-                                class="expand-btn"
-                                data-expand="${project.id}"
-                                aria-expanded="false">
-                            ./simulate-flowers
-                        </button>
+                        ${actionButton}
                     </div>
 
                     <div class="project-extra">
-                        <p>
-                            ${project.id === "p06"
-                                ? "root@anas:~$ ./simulate-flowers"
-                                : project.extra}
-                        </p>
-
-                        ${project.liveDemo ? `
-                            <div class="project-live-preview">
-                                <iframe
-                                    src="${project.liveDemo}"
-                                    title="${project.title} live preview"
-                                    loading="lazy"
-                                    allow="fullscreen">
-                                </iframe>
-                            </div>
-                        ` : ""}
+                        <p>${project.extra}</p>
                     </div>
 
                 </article>
@@ -186,6 +179,44 @@ const CommandEngine = {
             </div>
 
             ${cards}
+        `;
+    },
+
+
+    simulateFlowers() {
+        const project = PORTFOLIO.projects.find(
+            (item) => item.id === "p06"
+        );
+
+        if (!project || !project.liveDemo) {
+            return `
+                <span class="err">
+                    Error: Lily Point-Lines demo URL not configured.
+                </span>
+            `;
+        }
+
+        return `
+            <div class="section-label">
+                LILY POINT-LINES INITIALIZATION
+            </div>
+
+            <p class="muted">
+                Loading generative flower engine...
+            </p>
+
+            <p class="ok">
+                [OK] Flower simulation initialized.
+            </p>
+
+            <div class="project-live-preview">
+                <iframe
+                    src="${project.liveDemo}"
+                    title="Lily Point-Lines flower simulation"
+                    loading="lazy"
+                    allow="fullscreen">
+                </iframe>
+            </div>
         `;
     },
 

@@ -150,6 +150,7 @@
             about: () => CommandEngine.about(),
             skills: () => CommandEngine.skills(),
             projects: () => CommandEngine.projects(),
+            "./simulate-flowers": () => CommandEngine.simulateFlowers(),
             certifications: () => CommandEngine.certifications(),
             education: () => CommandEngine.education(),
             contact: () => CommandEngine.contact(),
