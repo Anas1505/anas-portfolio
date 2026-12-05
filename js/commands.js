@@ -112,34 +112,90 @@ const CommandEngine = {
         `;
     },
 
+    
     projects() {
         const cards = PORTFOLIO.projects.map((project) => {
+
             const github = project.github
-                ? `<a class="project-link" href="${project.github}" target="_blank" rel="noopener noreferrer">→ view on github</a>`
+                ? `<a class="project-link"
+                    href="${project.github}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    → view source code
+                </a>`
                 : `<span class="muted">GitHub: not published yet</span>`;
 
+            const demo = project.liveDemo
+                ? `<a class="project-link"
+                    href="${project.liveDemo}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    → launch live demo
+                </a>`
+                : "";
+
             return `
-                <article class="project-card reveal" data-project="${project.id}">
-                    <div class="project-num">PROJECT ${project.number}</div>
-                    <div class="project-title">${project.title}</div>
-                    <p class="project-desc">${project.description}</p>
-                    <div class="project-tags">
-                        ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+                <article class="project-card reveal"
+                        data-project="${project.id}">
+
+                    <div class="project-num">
+                        PROJECT ${project.number}
                     </div>
+
+                    <div class="project-title">
+                        ${project.title}
+                    </div>
+
+                    <p class="project-desc">
+                        ${project.description}
+                    </p>
+
+                    <div class="project-tags">
+                        ${project.tags.map(tag =>
+                            `<span class="tag">${tag}</span>`
+                        ).join("")}
+                    </div>
+
                     <div class="project-actions">
                         ${github}
-                        <button type="button" class="expand-btn" data-expand="${project.id}" aria-expanded="false">expand details</button>
+                        ${demo}
+
+                        <button type="button"
+                                class="expand-btn"
+                                data-expand="${project.id}"
+                                aria-expanded="false">
+                            expand details
+                        </button>
                     </div>
-                    <div class="project-extra">${project.extra}</div>
+
+                    <div class="project-extra">
+                        <p>${project.extra}</p>
+
+                        ${project.liveDemo ? `
+                            <div class="project-live-preview">
+                                <iframe
+                                    src="${project.liveDemo}"
+                                    title="${project.title} live preview"
+                                    loading="lazy"
+                                    allow="fullscreen">
+                                </iframe>
+                            </div>
+                        ` : ""}
+                    </div>
+
                 </article>
             `;
         }).join("");
 
         return `
-            <div class="section-label">${PORTFOLIO.projects.length} projects found</div>
+            <div class="section-label">
+                ${PORTFOLIO.projects.length} projects found
+            </div>
+
             ${cards}
         `;
     },
+
 
     certifications() {
         const items = PORTFOLIO.certifications.map((cert) => `

@@ -174,6 +174,22 @@ const PORTFOLIO = {
             extra: "Developed as an academic project to demonstrate computer vision and hand gesture recognition for an interactive, touch-free presentation system.",
             tags: ["Python", "OpenCV", "Computer Vision"],
             github: "https://github.com/Anas1505/Gesture-Controlled-Presentation"
+        },
+        {
+            id: "p06",
+            number: "06",
+            title: "Lily Point-Lines — Generative Art",
+            description: "An interactive generative-art experiment recreating detailed lily flowers through procedural graphics, particle textures and animated line rendering.",
+            extra: "A creative coding experiment exploring procedural flower structures, petal geometry, generative textures, fine line patterns and animation using JavaScript Canvas.",
+            tags: [
+                    "JavaScript",
+                    "HTML Canvas",
+                    "CSS",
+                    "Generative Art",
+                    "Creative Coding"
+                ],
+                github: "https://anas1505.github.io/flower-point-lines/",
+                liveDemo: "https://anas1505.github.io/flower-point-lines/"
         }
     ]
 };
