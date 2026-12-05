@@ -807,3 +807,19 @@ body::after {
         height: 400px;
     }
 }
+
+.expand-btn {
+    font-family: inherit;
+    color: #00ff88;
+    background: transparent;
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.expand-btn:hover {
+    background: rgba(0, 255, 136, 0.08);
+    border-color: #00ff88;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+}

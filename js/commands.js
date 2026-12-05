@@ -153,12 +153,16 @@ const CommandEngine = {
                                 class="expand-btn"
                                 data-expand="${project.id}"
                                 aria-expanded="false">
-                            expand details
+                            ./simulate-flowers
                         </button>
                     </div>
 
                     <div class="project-extra">
-                        <p>${project.extra}</p>
+                        <p>
+                            ${project.id === "p06"
+                                ? "root@anas:~$ ./simulate-flowers"
+                                : project.extra}
+                        </p>
 
                         ${project.liveDemo ? `
                             <div class="project-live-preview">
